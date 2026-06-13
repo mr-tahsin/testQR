@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Form Generator</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          Segoe UI,
+          Tahoma,
+          Geneva,
+          Verdana,
+          sans-serif;
+      }
+
+      body {
+        background: #f4f6f9;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 700px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #222;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        outline: none;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      button {
+        width: 100%;
+        padding: 14px;
+        background: #111827;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      button:hover {
+        background: #000;
+      }
+
+      #qrcode {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .link-box {
+        margin-top: 15px;
+        text-align: center;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>QR Form Generator</h1>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="name" />
+      </div>
+
+      <div class="form-group">
+        <label>Employee ID</label>
+        <input type="text" id="empid" />
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" id="department" />
+      </div>
+
+      <div class="form-group">
+        <label>Remarks</label>
+        <textarea id="remarks"></textarea>
+      </div>
+
+      <button onclick="generateQR()">Generate QR Code</button>
+
+      <div id="qrcode"></div>
+
+      <div class="link-box" id="generatedLink"></div>
+    </div>
+
+    <script>
+      function generateQR() {
+        const name = encodeURIComponent(document.getElementById("name").value);
+        const empid = encodeURIComponent(
+          document.getElementById("empid").value,
+        );
+        const department = encodeURIComponent(
+          document.getElementById("department").value,
+        );
+        const remarks = encodeURIComponent(
+          document.getElementById("remarks").value,
+        );
+
+        const baseURL =
+          window.location.origin +
+          window.location.pathname.replace("index.html", "") +
+          "view.html";
+
+        const url = `${baseURL}?name=${name}&empid=${empid}&department=${department}&remarks=${remarks}`;
+
+        document.getElementById("qrcode").innerHTML = "";
+
+        new QRCode(document.getElementById("qrcode"), {
+          text: url,
+          width: 250,
+          height: 250,
+        });
+
+        document.getElementById("generatedLink").innerHTML =
+          `<a href="${url}" target="_blank">${url}</a>`;
+      }
+    </script>
+  </body>
+</html>
